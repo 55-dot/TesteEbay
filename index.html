@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Anovix • eBay Listing Generator</title>
+  <style>
+    :root{
+      --green:#2e7d32;
+      --dark:#1b5e20;
+      --bg:#f4f6f5;
+      --card:#fff;
+      --muted:#555;
+      --danger:#b91c1c;
+      --dangerBg:#fff5f5;
+      --warn:#d97706;
+      --warnBg:#fff4e5;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:12px;
+    }
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#222;}
+    .wrap{max-width:1280px;margin:0 auto;padding:18px;}
+    .topbar{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;}
+    .badge{background:var(--green);color:#fff;padding:7px 12px;border-radius:999px;font-size:12px;letter-spacing:.3px}
+    .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;}
+    @media(max-width:1080px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+    .card .hd{padding:14px 16px;border-bottom:1px solid #eee;font-weight:700;color:var(--dark);}
+    .card .bd{padding:14px 16px;}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+    .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+    @media(max-width:780px){.row,.row3{grid-template-columns:1fr}}
+    label{display:block;font-size:12px;color:#444;margin-bottom:6px;font-weight:700}
+    input, textarea, select{
+      width:100%;padding:10px;border:1px solid #dcdcdc;border-radius:10px;
+      font-size:14px;box-sizing:border-box;background:#fff;
+    }
+    textarea{min-height:120px;resize:vertical;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    button{border:0;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-ghost{background:#eaf3ea;color:var(--dark)}
+    .hint{font-size:12px;color:#666;margin-top:8px;line-height:1.4}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;}
+    @media(max-width:1080px){.split{grid-template-columns:1fr}}
+    .previewWrap{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;}
+    .previewToolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid #eee;background:#fff}
+    .previewToolbar small{color:#666}
+    iframe{width:100%;border:0;height:920px;background:#fff}
+    .copyOk{font-size:12px;color:var(--dark);font-weight:700;display:none}
+    .sectionTitle{margin:12px 0 8px;font-size:13px;font-weight:800;color:#1b5e20}
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <div style="font-weight:900;color:var(--dark);font-size:16px;">ANOVIX • eBay EU Listing Generator</div>
+      <div class="badge">Gera HTML eBay-safe (sem scripts no output)</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <small style="color:#666">1) edite → 2) Gerar → 3) copie o HTML final para o eBay</small>
+    </div>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="hd">Configuração do Produto</div>
+      <div class="bd">
+
+        <div class="row3">
+          <div>
+            <label>Tipo do anúncio</label>
+            <select id="vListingType">
+              <option value="normal">Normal / Refurbished / Used</option>
+              <option value="defective">Defective / For Parts</option>
+            </select>
+          </div>
+          <div>
+            <label>Condition</label>
+            <input id="vCondition" value="Used - Good">
+          </div>
+          <div>
+            <label>Color</label>
+            <input id="vColor" value="Space Grey">
+          </div>
+        </div>
+
+        <div class="sectionTitle">Dados principais</div>
+        <div class="row">
+          <div>
+            <label>Model</label>
+            <input id="vModel" value='Apple MacBook Pro 13" A2338 Late 2020'>
+          </div>
+          <div>
+            <label>Subtitle</label>
+            <input id="vSubtitle" value="M1 8-Core | 16GB RAM | 500GB SSD | macOS">
+          </div>
+          <div>
+            <label>CPU</label>
+            <input id="vCPU" value="Apple M1 8-Core 3.2GHz">
+          </div>
+          <div>
+            <label>Graphics</label>
+            <input id="vGraphics" value="Apple M1 8-Core GPU">
+          </div>
+          <div>
+            <label>RAM</label>
+            <input id="vRAM" value="16GB">
+          </div>
+          <div>
+            <label>SSD / Storage</label>
+            <input id="vSSD" value="500GB SSD">
+          </div>
+          <div>
+            <label>Screen</label>
+            <input id="vScreen" value='13.3" 2560x1600 Retina'>
+          </div>
+          <div>
+            <label>Battery</label>
+            <input id="vBattery" value="Installed">
+          </div>
+          <div>
+            <label>OS</label>
+            <input id="vOS" value="macOS">
+          </div>
+          <div>
+            <label>Keyboard Layout</label>
+            <input id="vKeyboard" value="US">
+          </div>
+          <div>
+            <label>Warranty</label>
+            <input id="vWarranty" value="1 Year Warranty">
+          </div>
+          <div>
+            <label>Tag (linha verde)</label>
+            <input id="vTag" value="EU Business Seller • Fast Dispatch">
+          </div>
+        </div>
+
+        <div class="sectionTitle">Notas e defeitos</div>
+        <div style="margin-top:10px;">
+          <label>Listing Notes Intro</label>
+          <textarea id="vNotesIntro">Used device in good working condition. Cosmetic signs of use may be present. Please check all pictures carefully before purchase.</textarea>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Listing Notes (1 por linha)</label>
+          <textarea id="vNotesBullets">Fully tested and working
+Charger included
+Cosmetic signs of use may be present
+Please review all photos carefully</textarea>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label>Observation / Faults (1 por linha)</label>
+          <textarea id="vFaults">Case has some dents
+Screen has keyboard marks
+Used condition with visible cosmetic wear</textarea>
+        </div>
+
+        <div class="sectionTitle">Imagens</div>
+        <div class="row">
+          <div>
+            <label>Logo (Anovix)</label>
+            <input id="vLogo" value="https://anovix.eu/cdn/shop/files/logo.png?v=1718892944">
+          </div>
+          <div>
+            <label>IMG 1 (principal)</label>
+            <input id="vImg1" value="https://via.placeholder.com/1200x800?text=Image+1">
+          </div>
+          <div>
+            <label>IMG 2</label>
+            <input id="vImg2" value="https://via.placeholder.com/1200x800?text=Image+2">
+          </div>
+          <div>
+            <label>IMG 3</label>
+            <input id="vImg3" value="https://via.placeholder.com/1200x800?text=Image+3">
+          </div>
+          <div>
+            <label>IMG 4</label>
+            <input id="vImg4" value="https://via.placeholder.com/1200x800?text=Image+4">
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="btn-primary" id="btnGenerate">Gerar / Atualizar</button>
+          <button class="btn-ghost" id="btnResetNormal">Reset Normal</button>
+          <button class="btn-ghost" id="btnResetDefective">Reset Defective</button>
+        </div>
+
+        <div class="hint">
+          Dica: se o anúncio for defeituoso, escolha <strong>Defective / For Parts</strong>. O HTML muda automaticamente os blocos de aviso, devolução e garantia.
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="hd">HTML eBay (sem scripts) — copie e cole</div>
+      <div class="bd">
+        <textarea id="outHtml" spellcheck="false" style="min-height:780px;"></textarea>
+
+        <div class="btns">
+          <button class="btn-primary" id="btnCopy">Copiar HTML</button>
+          <button class="btn-ghost" id="btnSelect">Selecionar tudo</button>
+          <span class="copyOk" id="copyOk">✅ Copiado!</span>
+        </div>
+
+        <div class="hint">
+          O script existe só nesta página local. O conteúdo gerado no campo acima já sai limpo, pronto para colar no eBay.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="split">
+    <div class="previewWrap" style="grid-column:1 / -1;">
+      <div class="previewToolbar">
+        <div style="font-weight:800;color:var(--dark)">Prévia</div>
+        <small>Render local do HTML final</small>
+      </div>
+      <iframe id="preview"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+
+const esc = (s) => String(s ?? "")
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#39;");
+
+function linesToListItems(text){
+  const lines = String(text || "")
+    .split(/\r?\n/)
+    .map(x => x.trim())
+    .filter(Boolean);
+  return lines.map(line => `<li>${esc(line)}</li>`).join("");
+}
+
+function buildHtml(v){
+  const isDefective = v.listingType === "defective";
+
+  const noticeBg = isDefective ? "#fff4e5" : "#f0fdf4";
+  const noticeBorder = isDefective ? "#d97706" : "#2d6a4f";
+  const noticeTitle = isDefective ? "#92400e" : "#1b4332";
+  const noticeHeading = isDefective ? "Important Notice" : "Product Overview";
+  const noticeText = isDefective
+    ? "This listing is for a defective device sold strictly for repair, parts, or refurbishment. Please read the full description carefully before purchasing."
+    : "This listing is for a tested device. Please review the specifications, condition details, and photos carefully before purchasing.";
+
+  const faultBoxBorder = isDefective ? "#f5c2c7" : "#b7e4c7";
+  const faultBoxBg = isDefective ? "#fff5f5" : "#f0fdf4";
+  const faultHeaderBg = isDefective ? "#b91c1c" : "#2d6a4f";
+  const faultTitle = isDefective ? "Fault / Observation" : "Observation";
+
+  const returnsTitleBg = isDefective ? "#b91c1c" : "#2d6a4f";
+  const returnsBoxBg = isDefective ? "#fff5f5" : "#f9fafb";
+  const returnsBorder = isDefective ? "#f5c2c7" : "#e5e7eb";
+
+  const returnsText = isDefective
+    ? "This item is sold as defective and intended for repair or spare parts. No returns and no refunds apply to defective products."
+    : "Returns are accepted according to the marketplace return policy. Please check the listing terms before purchase.";
+
+  const warrantyText = isDefective
+    ? "No warranty applies to products sold as defective / for parts."
+    : esc(v.warranty);
+
+  const listingNotesIntro = esc(v.notesIntro);
+
+  return `
+<div style="max-width:860px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;color:#222;background:#f5f7fa;border:1px solid #dfe3e8;overflow:hidden;">
+
+  <div style="background:#e6f4ea;padding:12px 24px;text-align:right;">
+    <img src="${esc(v.logo)}" alt="Anovix" style="max-width:170px;height:auto;">
+  </div>
+
+  <div style="background:#e6f4ea;padding:36px 30px;text-align:center;color:#1b4332;">
+    <h1 style="margin:0;font-size:30px;line-height:1.3;font-weight:bold;">
+      ${esc(v.model)}
+    </h1>
+    <p style="margin:10px 0 0 0;font-size:18px;color:#2d6a4f;">
+      ${esc(v.subtitle)}
+    </p>
+    <div style="margin-top:12px;">
+      <span style="display:inline-block;background:#2d6a4f;color:#fff;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:bold;">
+        ${esc(v.tag)}
+      </span>
+    </div>
+  </div>
+
+  <div style="padding:30px;background:#ffffff;">
+    <div style="background:${noticeBg};border-left:5px solid ${noticeBorder};padding:20px;">
+      <h2 style="margin:0 0 10px 0;font-size:22px;color:${noticeTitle};">${noticeHeading}</h2>
+      <p style="margin:0;font-size:15px;line-height:1.7;color:#444;">
+        ${noticeText}
+      </p>
+    </div>
+  </div>
+
+  ${isDefective ? "" : `
+  <div style="padding:0 30px 30px 30px;background:#ffffff;">
+    <div style="background:#ffffff;border-radius:12px;text-align:center;border:1px solid #e5e7eb;padding:16px;">
+      <img src="${esc(v.img1)}" alt="${esc(v.model)} main image" style="max-width:100%;height:auto;border-radius:10px;">
+      <div style="font-size:0;text-align:center;margin-top:12px;">
+        <img src="${esc(v.img2)}" alt="Gallery image 2" style="width:120px;max-width:30%;height:auto;border-radius:8px;margin:6px;">
+        <img src="${esc(v.img3)}" alt="Gallery image 3" style="width:120px;max-width:30%;height:auto;border-radius:8px;margin:6px;">
+        <img src="${esc(v.img4)}" alt="Gallery image 4" style="width:120px;max-width:30%;height:auto;border-radius:8px;margin:6px;">
+      </div>
+    </div>
+  </div>
+  `}
+
+
+  <div style="padding:0 30px 30px 30px;background:#ffffff;">
+    <table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="width:48%;vertical-align:top;padding:0 2% 0 0;">
+          <div style="border:1px solid #e5e7eb;background:#f9fafb;">
+            <div style="background:#2d6a4f;color:#fff;padding:14px 18px;font-size:18px;font-weight:bold;">
+              Technical Specifications
+            </div>
+            <table style="width:100%;border-collapse:collapse;font-size:15px;">
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;width:38%;">Model</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.model)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">CPU</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.cpu)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Graphics</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.graphics)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Memory</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.ram)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Storage</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.ssd)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Display</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.screen)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Battery</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.battery)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Operating System</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.os)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Keyboard Layout</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.keyboard)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;background:#f0fdf4;font-weight:bold;">Color</td>
+                <td style="padding:12px;border-bottom:1px solid #e5e7eb;">${esc(v.color)}</td>
+              </tr>
+              <tr>
+                <td style="padding:12px;background:#f0fdf4;font-weight:bold;">Condition</td>
+                <td style="padding:12px;">${esc(v.condition)}</td>
+              </tr>
+            </table>
+          </div>
+        </td>
+
+        <td style="width:48%;vertical-align:top;padding:0 0 0 2%;">
+          <div style="border:1px solid #e5e7eb;background:#f9fafb;">
+            <div style="background:#2d6a4f;color:#fff;padding:14px 18px;font-size:18px;font-weight:bold;">
+              Listing Notes
+            </div>
+            <div style="padding:18px;font-size:15px;line-height:1.8;color:#444;">
+              <p style="margin:0 0 12px 0;">
+                ${listingNotesIntro}
+              </p>
+              <ul style="margin:0;padding-left:20px;line-height:1.9;">
+                ${linesToListItems(v.notesBullets)}
+              </ul>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="padding:0 30px 30px 30px;background:#ffffff;">
+    <div style="border:1px solid ${faultBoxBorder};background:${faultBoxBg};">
+      <div style="background:${faultHeaderBg};color:#fff;padding:14px 18px;font-size:18px;font-weight:bold;">
+        ${faultTitle}
+      </div>
+      <div style="padding:18px;font-size:15px;color:#444;line-height:1.8;">
+        <ul style="margin:0;padding-left:20px;">
+          ${linesToListItems(v.faults)}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:0 30px 30px 30px;background:#ffffff;">
+    <table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="width:48%;vertical-align:top;padding:0 2% 0 0;">
+          <div style="background:#e6f4ea;border:1px solid #b7e4c7;padding:18px;font-size:14px;color:#1b4332;line-height:1.8;">
+            <strong>Payment</strong><br>
+            Secure payment through the marketplace platform.
+          </div>
+        </td>
+        <td style="width:48%;vertical-align:top;padding:0 0 0 2%;">
+          <div style="background:#f0fdf4;border:1px solid #b7e4c7;padding:18px;font-size:14px;color:#1b4332;line-height:1.8;">
+            <strong>Shipping</strong><br>
+            Fast dispatch with tracked delivery.
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="padding:0 30px 30px 30px;background:#ffffff;">
+    <table style="width:100%;border-collapse:collapse;">
+      <tr>
+        <td style="width:48%;vertical-align:top;padding:0 2% 0 0;">
+          <div style="border:1px solid ${returnsBorder};background:${returnsBoxBg};height:100%;">
+            <div style="background:${returnsTitleBg};color:#fff;padding:14px 18px;font-size:18px;font-weight:bold;">
+              Returns & Refunds
+            </div>
+            <div style="padding:18px;font-size:14px;line-height:1.8;color:#444;">
+              ${returnsText}
+            </div>
+          </div>
+        </td>
+
+        <td style="width:48%;vertical-align:top;padding:0 0 0 2%;">
+          <div style="border:1px solid ${returnsBorder};background:${returnsBoxBg};height:100%;">
+            <div style="background:${returnsTitleBg};color:#fff;padding:14px 18px;font-size:18px;font-weight:bold;">
+              Warranty
+            </div>
+            <div style="padding:18px;font-size:14px;line-height:1.8;color:#444;">
+              ${warrantyText}
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div style="background:#2d6a4f;color:#d8f3dc;text-align:center;padding:18px;font-size:13px;">
+    Thank you for choosing Anovix
+  </div>
+
+</div>
+`.trim();
+}
+
+function readValues(){
+  return {
+    listingType: $("vListingType").value,
+    model: $("vModel").value,
+    condition: $("vCondition").value,
+    cpu: $("vCPU").value,
+    graphics: $("vGraphics").value,
+    ram: $("vRAM").value,
+    ssd: $("vSSD").value,
+    screen: $("vScreen").value,
+    os: $("vOS").value,
+    battery: $("vBattery").value,
+    keyboard: $("vKeyboard").value,
+    color: $("vColor").value,
+    warranty: $("vWarranty").value,
+    subtitle: $("vSubtitle").value,
+    tag: $("vTag").value,
+    notesIntro: $("vNotesIntro").value,
+    notesBullets: $("vNotesBullets").value,
+    faults: $("vFaults").value,
+    logo: $("vLogo").value,
+    img1: $("vImg1").value,
+    img2: $("vImg2").value,
+    img3: $("vImg3").value,
+    img4: $("vImg4").value
+  };
+}
+
+function generate(){
+  const html = buildHtml(readValues());
+  $("outHtml").value = html;
+  $("preview").srcdoc = html;
+}
+
+function resetNormal(){
+  $("vListingType").value = "normal";
+  $("vCondition").value = "Used - Good";
+  $("vColor").value = "Space Grey";
+  $("vModel").value = 'Apple MacBook Pro 13" A2338 Late 2020';
+  $("vSubtitle").value = "M1 8-Core | 16GB RAM | 500GB SSD | macOS";
+  $("vCPU").value = "Apple M1 8-Core 3.2GHz";
+  $("vGraphics").value = "Apple M1 8-Core GPU";
+  $("vRAM").value = "16GB";
+  $("vSSD").value = "500GB SSD";
+  $("vScreen").value = '13.3" 2560x1600 Retina';
+  $("vOS").value = "macOS";
+  $("vBattery").value = "Installed";
+  $("vKeyboard").value = "US";
+  $("vWarranty").value = "1 Year Warranty";
+  $("vTag").value = "EU Business Seller • Fast Dispatch";
+  $("vNotesIntro").value = "Used device in good working condition. Cosmetic signs of use may be present. Please check all pictures carefully before purchase.";
+  $("vNotesBullets").value = "Fully tested and working\nCharger included\nCosmetic signs of use may be present\nPlease review all photos carefully";
+  $("vFaults").value = "Case has some dents\nScreen has keyboard marks\nUsed condition with visible cosmetic wear";
+  $("vLogo").value = "https://anovix.eu/cdn/shop/files/logo.png?v=1718892944";
+  $("vImg1").value = "https://via.placeholder.com/1200x800?text=Image+1";
+  $("vImg2").value = "https://via.placeholder.com/1200x800?text=Image+2";
+  $("vImg3").value = "https://via.placeholder.com/1200x800?text=Image+3";
+  $("vImg4").value = "https://via.placeholder.com/1200x800?text=Image+4";
+  generate();
+}
+
+function resetDefective(){
+  $("vListingType").value = "defective";
+  $("vCondition").value = "For parts or not working";
+  $("vColor").value = "Silver";
+  $("vModel").value = 'Apple MacBook Pro 15" 2015 (A1398)';
+  $("vSubtitle").value = "Defective Unit | For Parts / Repair";
+  $("vCPU").value = "Intel i7-4870HQ 2.5GHz";
+  $("vGraphics").value = "Intel Graphics";
+  $("vRAM").value = "16GB";
+  $("vSSD").value = "Not Installed";
+  $("vScreen").value = '15" 2880x1800 - Broken';
+  $("vOS").value = "Not Installed";
+  $("vBattery").value = "Not Installed";
+  $("vKeyboard").value = "US";
+  $("vWarranty").value = "No Warranty";
+  $("vTag").value = "Defective Device • For Parts / Repair";
+  $("vNotesIntro").value = "This MacBook is sold as a defective product and is intended for buyers looking for spare parts, repair projects, or refurbishment.";
+  $("vNotesBullets").value = "Accessories / charger not included\nAdditional defects may be present";
+  $("vFaults").value = "Screen broken\nKeyboard malfunctioning\nTrackpad malfunctioning\nHousing may show marks and wear\nPlease check all pictures carefully";
+  $("vLogo").value = "https://anovix.eu/cdn/shop/files/logo.png?v=1718892944";
+  $("vImg1").value = "";
+  $("vImg2").value = "";
+  $("vImg3").value = "";
+  $("vImg4").value = "";
+  generate();
+}
+
+$("btnGenerate").addEventListener("click", generate);
+$("btnResetNormal").addEventListener("click", resetNormal);
+$("btnResetDefective").addEventListener("click", resetDefective);
+
+$("btnSelect").addEventListener("click", () => {
+  $("outHtml").focus();
+  $("outHtml").select();
+});
+
+$("btnCopy").addEventListener("click", async () => {
+  const ta = $("outHtml");
+  ta.focus();
+  ta.select();
+  try{
+    await navigator.clipboard.writeText(ta.value);
+  }catch(e){
+    document.execCommand("copy");
+  }
+  $("copyOk").style.display = "inline";
+  setTimeout(() => $("copyOk").style.display = "none", 1200);
+});
+
+$("vListingType").addEventListener("change", () => {
+  const val = $("vListingType").value;
+  if(val === "defective" && $("vWarranty").value === "1 Year Warranty"){
+    $("vWarranty").value = "No Warranty";
+  }
+  generate();
+});
+
+generate();
+</script>
+</body>
+</html>
